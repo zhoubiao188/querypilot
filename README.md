@@ -261,7 +261,7 @@ querypilot/
 
 ## 相关文章
 
-- CSDN 实战文章（发布后补充链接）
+- CSDN 实战文章：[让 AI 查数据库，但只给它 SELECT：Spring Boot 3 + Spring AI + React 的 Text-to-SQL Agent 实战](https://blog.csdn.net/qwe86314/article/details/171872889)
 
 如果这个项目对你有帮助，欢迎点个 Star；也欢迎在评论区聊聊你们团队是怎么做“AI + 数据”的。
 
