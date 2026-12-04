@@ -1,0 +1,45 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: querypilot-agent
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      data-locations: classpath:data.sql
+  datasource:
+    url: jdbc:h2:mem:querypilot;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  ai:
+    openai:
+      # 兼容 OpenAI 协议的服务都可以：DashScope / DeepSeek / OpenAI / vLLM
+      base-url: ${AI_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode}
+      api-key: ${AI_API_KEY:sk-demo-key}
+      chat:
+        options:
+          model: ${AI_MODEL:qwen-plus}
+          temperature: 0.1
+
+app:
+  # true：使用确定性的本地脚本生成 SQL，不需要 API Key 也能完整演示
+  demo-mode: ${DEMO_MODE:true}
+  max-attempts: 2
+  max-rows: 200
+  query-timeout-seconds: 3
+  reader-username: reader
+  reader-password: reader
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    com.querypilot: INFO
+    org.springframework.ai: WARN
